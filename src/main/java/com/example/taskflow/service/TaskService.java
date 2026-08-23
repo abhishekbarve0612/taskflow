@@ -21,13 +21,13 @@ public class TaskService {
         return repository.findAll();
     }
 
-    public  Task getById(Long id) {
+    public Task getById(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new TaskNotFoundException(id));
     }
 
     public Task create(String title) {
-        Task task = new Task(null, title, false);
+        Task task = new Task(title, false);
         return repository.save(task);
     }
 
@@ -56,8 +56,10 @@ public class TaskService {
         Long open = 0L;
         Long closed = 0L;
         for (Task task : tasks) {
-            if (task.isDone()) open++;
-            else closed++;
+            if (task.isDone())
+                open++;
+            else
+                closed++;
         }
 
         return Map.of("open", open, "closed", closed);
