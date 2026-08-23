@@ -6,6 +6,7 @@ import com.example.taskflow.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class TaskService {
@@ -41,5 +42,24 @@ public class TaskService {
     public void delete(Long id) {
         getById(id);
         repository.deleteById(id);
+    }
+
+    public Task markDone(Long id) {
+        Task task = getById(id);
+        task.setDone(true);
+        return repository.save(task);
+    }
+
+    public Map<String, Long> stats() {
+        List<Task> tasks = getAll();
+
+        Long open = 0L;
+        Long closed = 0L;
+        for (Task task : tasks) {
+            if (task.isDone()) open++;
+            else closed++;
+        }
+
+        return Map.of("open", open, "closed", closed);
     }
 }

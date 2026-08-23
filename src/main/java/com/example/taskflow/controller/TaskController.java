@@ -6,6 +6,7 @@ import com.example.taskflow.service.TaskService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/tasks")
@@ -40,5 +41,15 @@ public class TaskController {
     @DeleteMapping("/{id}")
     public void deleteTask(@PathVariable Long id) {
         service.delete(id);
+    }
+
+    @PatchMapping("/{id}/done")
+    public Task markDone(@PathVariable Long id) {
+        return service.markDone(id);
+    }
+
+    @GetMapping("/stats")
+    public Map<String, Long> stats() {
+        return service.stats();
     }
 }
